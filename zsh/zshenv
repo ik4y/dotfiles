@@ -1,0 +1,18 @@
+#
+# ~/.zshenv (must live at $HOME — zsh reads it before everything else)
+#
+# This file does only one job: set XDG paths and ZDOTDIR, then
+# delegate to the real config under $XDG_CONFIG_HOME/zsh.
+#
+
+# XDG Base Directory spec
+export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
+export XDG_CACHE_HOME="${XDG_CACHE_HOME:-$HOME/.cache}"
+export XDG_DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
+export XDG_STATE_HOME="${XDG_STATE_HOME:-$HOME/.local/state}"
+
+# Move zsh dotfiles into XDG_CONFIG_HOME
+export ZDOTDIR="$XDG_CONFIG_HOME/zsh"
+
+# Hand off to the real zshenv (which will source .zshrc on interactive shells)
+[ -f "$ZDOTDIR/.zshenv" ] && source "$ZDOTDIR/.zshenv"

@@ -1,0 +1,89 @@
+[user]
+	name = ik4y
+	email = imadk9700@gmail.com
+
+[init]
+	defaultBranch = main
+
+[includeIf "gitdir:~/Work/workshop/RTS/"]
+	path = ~/.config/git/config-work
+
+[url "ssh://git@ssh.github.com:443/"]
+	insteadOf = ssh://git@github.com/
+
+[core]
+	editor = vim
+	excludesfile = ~/.config/git/ignore
+	pager = less -FRX
+
+[color]
+	ui = auto
+
+[pull]
+	rebase = true
+
+[push]
+	default = current
+	autoSetupRemote = true
+
+[fetch]
+	prune = true
+
+[rebase]
+	autoStash = true
+	autoSquash = true
+
+[diff]
+	algorithm = histogram
+	colorMoved = default
+
+[merge]
+	conflictStyle = zdiff3
+
+[rerere]
+	enabled = true
+
+[help]
+	autocorrect = prompt
+
+[alias]
+	# status / inspect
+	s    = status -sb
+	st   = status
+	last = log -1 HEAD --stat
+	d    = diff
+	ds   = diff --staged
+
+	# branch / switch
+	co   = checkout
+	cb   = checkout -b
+	sw   = switch
+	br   = branch
+	brd  = branch -d
+
+	# commit
+	c    = commit
+	cm   = commit -m
+	ca   = commit --amend
+	amend = commit --amend --no-edit
+
+	# log
+	l    = log --oneline --graph --decorate -20
+	lg   = log --oneline --graph --decorate --all
+	who  = shortlog -sn --no-merges
+
+	# undo helpers
+	unstage = reset HEAD --
+	undo    = reset HEAD~1 --soft
+	discard = checkout --
+
+	# remote
+	p    = push
+	pf   = push --force-with-lease
+	pl   = pull --rebase
+	f    = fetch --all --prune
+
+	# stash
+	sl   = stash list
+	sp   = stash pop
+	ss   = stash save

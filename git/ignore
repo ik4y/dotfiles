@@ -1,0 +1,14 @@
+# Global gitignore — applies to every repo
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+.envrc
+.direnv/
+__pycache__/
+*.pyc
+node_modules/
+.claude/
