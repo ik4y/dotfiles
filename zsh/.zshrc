@@ -17,7 +17,12 @@ setopt PUSHD_IGNORE_DUPS
 # ─── Completion (cache in XDG_CACHE_HOME) ────────────────────────────────────
 autoload -Uz compinit
 ZSH_COMPDUMP="$XDG_CACHE_HOME/zsh/zcompdump-${ZSH_VERSION}"
-compinit -d "$ZSH_COMPDUMP"
+# Only regenerate the dump once per day; skip security check (-C) on cache hits
+if [[ -f "$ZSH_COMPDUMP" && $(date +%j) == $(date -r "$ZSH_COMPDUMP" +%j 2>/dev/null) ]]; then
+  compinit -C -d "$ZSH_COMPDUMP"
+else
+  compinit -d "$ZSH_COMPDUMP"
+fi
 zstyle ':completion:*' menu select
 zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'  # case-insensitive
 zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
@@ -58,9 +63,12 @@ if [ -f /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]; then
 fi
 
 # ─── Tool integrations ───────────────────────────────────────────────────────
-# nvm
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
+# nvm — lazy-loaded on first use of nvm/node/npm/npx to avoid ~500ms startup cost
+export NVM_DIR="${NVM_DIR:-$HOME/.nvm}"
+nvm() { unfunction nvm node npm npx 2>/dev/null; [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"; [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"; nvm "$@" }
+node() { unfunction nvm node npm npx 2>/dev/null; [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"; node "$@" }
+npm()  { unfunction nvm node npm npx 2>/dev/null; [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"; npm  "$@" }
+npx()  { unfunction nvm node npm npx 2>/dev/null; [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"; npx  "$@" }
 
 # Docker Desktop socket (preserved from old .zshrc — needed by SAM CLI)
 export DOCKER_HOST="unix://$HOME/.docker/desktop/docker.sock"

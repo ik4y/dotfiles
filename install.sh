@@ -12,6 +12,7 @@ mkdir -p \
   "$HOME/.local/state/zsh" \
   "$HOME/.local/share/zsh" \
   "$HOME/.cache/zsh" \
+  "$HOME/.local/share/applications" \
   "$XDG_CONFIG_HOME/zsh" \
   "$XDG_CONFIG_HOME/kitty" \
   "$XDG_CONFIG_HOME/git"
@@ -40,7 +41,8 @@ link "$DOTS/zsh/aliases.zsh" "$XDG_CONFIG_HOME/zsh/aliases.zsh"
 link "$DOTS/starship/starship.toml" "$XDG_CONFIG_HOME/starship.toml"
 
 # kitty
-link "$DOTS/kitty/kitty.conf" "$XDG_CONFIG_HOME/kitty/kitty.conf"
+link "$DOTS/kitty/kitty.conf"    "$XDG_CONFIG_HOME/kitty/kitty.conf"
+link "$DOTS/kitty/kitty.desktop" "$HOME/.local/share/applications/kitty.desktop"
 
 # git — XDG-native: git reads $XDG_CONFIG_HOME/git/config first
 link "$DOTS/git/config"      "$XDG_CONFIG_HOME/git/config"
